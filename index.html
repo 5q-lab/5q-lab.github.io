@@ -1,571 +1,198 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-Hant">
 <head>
-<meta charset="UTF-8">
-<link rel="canonical" href="https://www.5q-lab.com/" />
-<script>
-  (function(){
-    if (location.search.indexOf('hl=zh') !== -1) return;
-    var l = (navigator.language || navigator.userLanguage || '').toLowerCase();
-    if (!l.startsWith('zh')) window.location.replace('index_en.html');
-  })();
-</script>
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>5Q — 五行煉化提示詞診斷</title>
-<link rel="stylesheet" href="shared.css">
-<link rel="stylesheet" href="index-pages.css">
-<style>
-  /* 頁面唯一：中文版對話背景字 */
-  .section-dialogue::before { content: '對話'; }
-</style>
-<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "aeae6a21b94f4bce8d92040eff941624"}'></script><!-- End Cloudflare Web Analytics -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>系統維護中 — 暫停服務公告</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --panel: #121826;
+      --text: #e6edf7;
+      --muted: #93a2b8;
+      --line: rgba(255, 255, 255, 0.09);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --ok: #34d399;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(900px 480px at 50% -10%, rgba(56, 189, 248, 0.16), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 580px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 1.8s infinite ease-in-out;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.35; transform: scale(0.8); }
+    }
+
+    h1 {
+      margin: 18px 0 10px;
+      font-size: clamp(26px, 4vw, 34px);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .meta-item {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .meta-value {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    button, a.btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: transparent;
+      color: #06101c;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+    }
+
+    button:hover, a.btn:hover { transform: translateY(-1px); }
+
+    .status-note {
+      margin-top: 18px;
+      min-height: 20px;
+      font-size: 13px;
+      color: var(--ok);
+    }
+
+    @media (max-width: 520px) {
+      .card { padding: 28px 22px; }
+      .meta { grid-template-columns: 1fr; }
+    }
+  </style>
 </head>
 <body>
-
-<a href="index_en.html" class="lang-toggle">EN</a>
-
-<!-- ══════════════════════════════════════
-     HERO
-══════════════════════════════════════ -->
-<section class="hero">
-  <div class="hero-left">
-    <div class="eyebrow">5Q &nbsp;·&nbsp; 五行煉化提示詞診斷</div>
-
-    <h1 class="headline-zh">
-      你問的問題，<br>
-      決定了你能得到的<em>世界</em>
-    </h1>
-    <p class="headline-en">
-      The shape of your question<br>determines the depth of your answer.
+  <main class="card" aria-labelledby="title">
+    <span class="badge"><span class="dot" aria-hidden="true"></span>系統維護中</span>
+    <h1 id="title">我們正在升級核心服務</h1>
+    <p>
+      為提升穩定性與連線品質，網站目前暫停對外存取。既有資料與設定皆已保留，完成後會立即恢復服務。
     </p>
 
-    <div class="divider"></div>
-
-    <p class="core-claim">
-      大多數人以為 AI 回答得不好，是<strong>模型的問題</strong>。<br>
-      5Q 說：說不定是你<strong>問問題的方式</strong>不對。<br><br>
-      調整的不是模型。<strong>調整的可能是你。</strong>
-    </p>
-
-    <blockquote class="pull-quote">
-      「同樣的 AI，為什麼有人能聊出深度，<br>
-      有人只得到 <em>out of Token</em> ——and a bill coming？」
-    </blockquote>
-
-    <div class="cta-row">
-      <a href="#dialogue" class="btn btn-primary">看真實對話示範</a>
-      <a href="#five-qualities" class="btn btn-ghost">了解五德框架</a>
-      <a href="theory.html" class="btn btn-ghost">理論摘要</a>
-    </div>
-  </div>
-
-  <div class="hero-right">
-    <div class="wuxing-diagram">
-      <svg id="wuxing-svg" viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <!-- filled by JS -->
-      </svg>
-      <div class="wuxing-center">
-        <span class="cn">五德</span>
-        <span class="en">Five Qualities</span>
+    <section class="meta" aria-label="維護資訊">
+      <div class="meta-item">
+        <span class="meta-label">預計恢復時間</span>
+        <span class="meta-value" id="eta">今日 14:00 (GMT+8)</span>
       </div>
-    </div>
-  </div>
-</section>
+      <div class="meta-item">
+        <span class="meta-label">影響範圍</span>
+        <span class="meta-value">前台頁面與部分 API</span>
+      </div>
+    </section>
 
-
-<!-- ══════════════════════════════════════
-     THREE INSIGHTS
-══════════════════════════════════════ -->
-<section class="section-insights fade-in">
-  <div class="section-label">核心洞察 · Core Insights</div>
-  <h2 class="section-title">為什麼提示詞的品質，<br>比模型的能力更重要</h2>
-
-  <div class="insights-grid">
-    <div class="insight-card fade-in">
-      <div class="insight-num">01</div>
-      <h3 class="insight-title">AI 的輸出品質，上限由你的輸入決定</h3>
-      <p class="insight-body">
-        模型沒有辦法猜出你真正想要什麼。
-        模糊的問題，得到的是模糊的答案——
-        不是因為 AI 不夠好，
-        而是因為<em>你的需求還沒有成形</em>。
-        5Q 的第一步，是讓你看見自己問題的形狀。
-      </p>
+    <div class="actions">
+      <button class="btn-primary" type="button" onclick="location.reload()">重新檢查狀態</button>
+      <button class="btn-ghost" type="button" id="copyEmail">複製客服信箱</button>
+      <a class="btn btn-ghost" href="mailto:support@example.com">寄信聯繫</a>
     </div>
 
-    <div class="insight-card fade-in" style="transition-delay:0.15s">
-      <div class="insight-num">02</div>
-      <h3 class="insight-title">這不是 Prompt 技巧，這是認知診斷</h3>
-      <p class="insight-body">
-        市場上的 prompt 工具教你「怎麼寫」——
-        chain-of-thought、few-shot、system prompt。
-        這些都是<em>術</em>。
-        5Q 問的是更深的問題：
-        「為什麼你的思路本來就不清楚？」
-        技巧可以複製，診斷需要對照自己。
-      </p>
-    </div>
-
-    <div class="insight-card fade-in" style="transition-delay:0.3s">
-      <div class="insight-num">03</div>
-      <h3 class="insight-title">用久了，你不再需要它——這才是成功</h3>
-      <p class="insight-body">
-        好的老師的目標，是讓學生不再需要自己。
-        5Q 不是要讓你依賴一個工具，
-        而是讓你<em>內化五德的思維方式</em>，
-        讓「問出好問題」成為你的本能，
-        而不是每次都要查攻略。
-      </p>
-    </div>
-  </div>
-</section>
-
-
-<!-- ══════════════════════════════════════
-     FIVE QUALITIES
-══════════════════════════════════════ -->
-<section class="section-five fade-in" id="five-qualities">
-  <div class="section-label">五德框架 · The Five Qualities</div>
-  <h2 class="section-title">任何存在實體，同時具備五種內在維度</h2>
-
-  <div class="five-grid">
-    <div class="five-item">
-      <div class="five-char">木</div>
-      <span class="five-en">界 · Boundary</span>
-      <p class="five-desc">邊界確立。你知道自己在問什麼，也知道不在問什麼。問題無界，能量四散；界定清楚，AI 才能聚焦。</p>
-    </div>
-    <div class="five-item">
-      <div class="five-char">火</div>
-      <span class="five-en">象 · Manifestation</span>
-      <p class="five-desc">意圖顯化。你要達成的目的清楚呈現——不是讓 AI 猜你需要什麼格式、深度或用途。</p>
-    </div>
-    <div class="five-item">
-      <div class="five-char">土</div>
-      <span class="five-en">質 · Substrate</span>
-      <p class="five-desc">素材承載。背景脈絡給足，AI 才能站在你的位置思考，而不是從零開始瞎猜。素材不足，規則無從淘煉。</p>
-    </div>
-    <div class="five-item">
-      <div class="five-char">金</div>
-      <span class="five-en">律 · Regulation</span>
-      <p class="five-desc">規則立定。格式、標準、評判方式事先確立，收斂而不失控。精煉不是刪字，是讓規則從問題中自然生出。</p>
-    </div>
-    <div class="five-item">
-      <div class="five-char">水</div>
-      <span class="five-en">流 · Circulation</span>
-      <p class="five-desc">脈絡流通。問題的來龍去脈貫通，AI 才能接上你的思路，而不是在斷點上重新起跑。</p>
-    </div>
-  </div>
-</section>
-
-
-<!-- ══════════════════════════════════════
-     TERMINAL DEMO
-══════════════════════════════════════ -->
-<section class="section-demo fade-in">
-  <div class="section-label">工具示範 · Live Output</div>
-  <h2 class="section-title">它跑起來長這樣</h2>
-
-  <!-- tab buttons -->
-  <div class="tab-bar" id="demo-tabs">
-    <button class="tab-btn active" data-tab="pro">專業版 · pro</button>
-    <button class="tab-btn" data-tab="ori">馬爾濟斯 · ori</button>
-    <button class="tab-btn" data-tab="vegan">純素版 · vegan</button>
-  </div>
-
-  <!-- ── TAB: pro ── -->
-  <div class="tab-panel active" id="tab-pro">
-  <div class="terminal-window">
-    <div class="terminal-bar">
-      <div class="terminal-dot"></div>
-      <div class="terminal-dot"></div>
-      <div class="terminal-dot"></div>
-      <span class="terminal-title">5q — pro · jina-v3</span>
-    </div>
-    <div class="terminal-body"><span class="t-cmd">$ ./run.sh --bin onnx --file data/test_prompt.md --model-dir models/jina-v3 --style pro</span>
-<span class="t-dim">[5Q] 偵測到 NVIDIA GPU：CudaGpu { vram_mb: 6144, device_id: 0 }</span>
-<span class="t-dim">[5Q] 選用：models/jina-v3/model_fp16.onnx (F16 precision)</span>
-<span class="t-dim">[5Q] 載入 ORT 模型：models/jina-v3/model_fp16.onnx</span>
-<span class="t-good">✅ cuDNN dylib 預載完成 &nbsp; ✅ preload libonnxruntime_providers_shared.so</span>
-<span class="t-good">✅ 已向 ORT 註冊 CUDA 執行提供者（顯存無上限，按需分配）</span>
-<span class="t-dim">[5Q] 模型加載完成，準備進行意象推演... &nbsp; 載入 Tokenizer / 模型家族：Jina</span>
-
-<span class="t-box">  ╔══════════════════════════════════════╗</span>
-<span class="t-box">  ║</span>  <span class="t-head">🔍 5Q 提示詞架構診斷報告（專業版）</span>  <span class="t-box">║</span>
-<span class="t-box">  ╚══════════════════════════════════════╝</span>
-  Token 長度（字元數）：<span class="t-gold">481 chars</span>
-
-  <span class="t-dim">── [語系校準] 語意基準錨點 ──────────────────────────────</span>
-  語系基準：<span class="t-gold">zh</span>　靜態權重：38.1966%　語意權重：61.8034%
-
-  <span class="t-dim">── [萃取] 指令特徵識別 ──</span>
-
-   定界　/  — Boundary        <span class="t-good">██████████</span>  20/20　<span class="t-good">優良</span>
-   顯化　/  — Manifestation   <span class="t-good">████████░░</span>  16/20　<span class="t-good">優良</span>
-   承載　/  — Substrate       <span class="t-bad">████░░░░░░</span>   <span class="t-bad">9/20　不足 ⚠</span>
-   定律　/  — Regulation      <span class="t-warn">███████░░░</span>  14/20　<span class="t-warn">達標</span>
-   流通　/  — Circulation     <span class="t-warn">███████░░░</span>  14/20　<span class="t-warn">達標</span>
-
-  <span class="t-dim">── 綜合評估結果 ────────────────────────────────────────────</span>
-  total  <span class="t-bad">███████░░░</span>  <span class="t-bad">73/100　🔴 高風險（易產生幻覺或失控輸出）</span>
-
-  <span class="t-dim">── [建議] 優化與修復方向 ───────────────────────</span>
-  <span class="t-gold">[ · 建議]</span> 補充充分的背景知識、前置條件或 Few-Shot 範例，
-           確保模型基於事實生成，而非無根據推測。
-
-  <span class="t-dim">── [評估] 多維度語意與結構分析 ──</span>
-
-   定界　/  — Boundary        <span class="t-good">████████░░</span>  16/20　<span class="t-good">優良</span>
-   顯化　/  — Manifestation   <span class="t-warn">███████░░░</span>  14/20　<span class="t-warn">達標</span>
-   承載　/  — Substrate       <span class="t-warn">██████░░░░</span>  13/20　<span class="t-warn">達標</span>
-   定律　/  — Regulation      <span class="t-warn">███████░░░</span>  14/20　<span class="t-warn">達標</span>
-   流通　/  — Circulation     <span class="t-warn">███████░░░</span>  15/20　<span class="t-warn">達標</span>
-
-  <span class="t-dim">── [協同] 模組相互增益分析 ──────────────────────</span>
-  （架構穩定，各模組運作正常）
-  原始特徵權重: 72 → 動態校準後權重: <span class="t-warn">72</span>
-
-  <span class="t-dim">── 綜合評估結果 ────────────────────────────────────────────</span>
-  total  <span class="t-warn">███████░░░</span>  <span class="t-good">72/100　🟢 架構穩健（核心指令清晰）</span>
-
-  <span class="t-dim">⏳ 效能指標（Latency）</span>
-    ├─ 關鍵字靜態掃描: <span class="t-gold">243.74ms</span>
-    ├─ 語意模型載入: <span class="t-gold">2.56s</span>
-    ├─ 語意推演: <span class="t-gold">1.99s</span>
-    └─ 總診斷耗時: <span class="t-gold">4.79s</span>
-<span class="t-cmd">$</span> <span class="t-dim">_</span></div>
-  </div>
-  <p class="tab-note">真實輸出 · jina-v3 模型 · 承載（土德）不足 → 73分；補充背景後通常可提升至 85+</p>
-  </div><!-- /tab-pro -->
-
-  <!-- ── TAB: ori ── -->
-  <div class="tab-panel" id="tab-ori">
-  <div class="terminal-window">
-    <div class="terminal-bar">
-      <div class="terminal-dot"></div>
-      <div class="terminal-dot"></div>
-      <div class="terminal-dot"></div>
-      <span class="terminal-title">5q — ori · MiniLM · maltese pack</span>
-    </div>
-    <div class="terminal-body"><span class="t-cmd">$ ./run.sh --bin onnx --file data/test_article-2.md -u ori</span>
-<span class="t-dim">[PackRegistry] 載入成功: zh/meow ← /home/yhsien/.local/share/5q/packs/animal_meow_zh_v1.0.0.5qpack</span>
-<span class="t-dim">[PackRegistry] 載入成功: zh/vegan ← /home/yhsien/.local/share/5q/packs/concepts_vegan_zh_v1.0.0.5qpack</span>
-<span class="t-good">✅ SemanticRegistry 已註冊 7 組 (lang, profile) 特化</span>
-<span class="t-gold">🔹 SemanticRegistry 特化命中 → lang=zh, profile=ori</span>
-<span class="t-dim">   └─ 特化權重 (DEFAULT): 關鍵字 0.3, 語意 0.7</span>
-<span class="t-dim">[5Q] 偵測到 NVIDIA GPU：CudaGpu { vram_mb: 6144, device_id: 0 }</span>
-<span class="t-dim">[5Q] 選用：models/all-MiniLM-L12-v2/onnx/model.onnx (F16 precision)</span>
-<span class="t-dim">[5Q] 載入 ORT 模型：models/all-MiniLM-L12-v2/onnx/model.onnx</span>
-<span class="t-good">✅ cuDNN dylib 預載完成 &nbsp; ✅ preload libonnxruntime_providers_shared.so</span>
-<span class="t-good">✅ 已向 ORT 註冊 CUDA 執行提供者（顯存無上限，按需分配）</span>
-<span class="t-dim">[5Q] 模型加載完成，準備進行意象推演... &nbsp; 載入 Tokenizer / 模型家族：MiniLM</span>
-
-<span class="t-box">  ╔══════════════════════════════════════╗</span>
-<span class="t-box">  ║</span> <span class="t-head">🐾 5Q 馬爾濟斯診斷書：讓你的 Prompt</span>  <span class="t-box">║</span>
-<span class="t-box">  ║             蓬蓬又汪汪！             ║</span>
-<span class="t-box">  ╚══════════════════════════════════════╝</span>
-  零食份量（骨頭大不大顆）：<span class="t-gold">686 chars / 886 tokens</span>
-
-  <span class="t-dim">── 鼻鼻錨點校準：嗅出語系基準 ──────────────────────────</span>
-  嗅到語系：<span class="t-gold">zh</span>　靜態骨頭比重：38%　語意嗅嗅比重：62%
-
-  <span class="t-dim">── 鼻鼻關鍵字巡邏 ──</span>
-
-  拓樸　/ Topology          <span class="t-good">█████████░</span>  19/20　<span class="t-good">毛茸茸飽足</span>
-  激發　/ Activation        <span class="t-bad">████░░░░░░</span>   <span class="t-bad">8/20　瘦巴巴汪</span>
-  張量　/ Tensor            <span class="t-warn">███████░░░</span>  14/20　<span class="t-warn">還可以汪</span>
-  收斂　/ Convergence       <span class="t-good">█████████░</span>  19/20　<span class="t-good">毛茸茸飽足</span>
-  連通　/ Connectivity      <span class="t-warn">███████░░░</span>  14/20　<span class="t-warn">還可以汪</span>
-
-  <span class="t-dim">── 最終汪汪評價 ────────────────────────────</span>
-  total  <span class="t-warn">███████░░░</span>  <span class="t-warn">74/100　地盤大亂，四腳朝天快逃啊汪！</span>
-
-  <span class="t-dim">── 訓狗師指南 (調和建議) ─────────────────────</span>
-  <span class="t-gold">[ · 建議]</span> 火德調和：大聲汪出來！說清楚你要的格式跟語氣，
-           讓意圖像玩具球一樣清楚地滾出來。
-
-  <span class="t-dim">── 打滾語意分析 (Hybrid) ──</span>
-
-  拓樸　/ Topology          <span class="t-warn">███████░░░</span>  15/20　<span class="t-warn">還可以汪</span>
-  激發　/ Activation        <span class="t-warn">█████░░░░░</span>  11/20　<span class="t-warn">還可以汪</span>
-  張量　/ Tensor            <span class="t-warn">███████░░░</span>  15/20　<span class="t-warn">還可以汪</span>
-  收斂　/ Convergence       <span class="t-warn">████████░░</span>  16/20　<span class="t-warn">還可以汪</span>
-  連通　/ Connectivity      <span class="t-warn">██████░░░░</span>  13/20　<span class="t-warn">還可以汪</span>
-
-  <span class="t-dim">── 搖尾巴能量傳遞細節 ──</span>
-  （目前很和諧，沒有毛孩需要補位，搖搖尾巴～）
-  初次餅乾評分: 70 → 飽嗝後的總分: <span class="t-warn">70</span>
-
-  <span class="t-dim">── 最終汪汪評價 ────────────────────────────</span>
-  total  <span class="t-warn">███████░░░</span>  <span class="t-warn">70/100　毛順順的，摸摸頭</span>
-
-  <span class="t-dim">⏱ 扒門速度報告 (Timing)</span>
-    ├─ 鼻鼻巡邏動作: <span class="t-gold">10.54ms</span>
-    ├─ 伸懶腰打哈欠 (模型載入): <span class="t-gold">591.77ms</span>
-    ├─ 盯著牆壁發呆推論: <span class="t-gold">742.21ms</span>
-    └─ 總共搖了幾下尾巴: <span class="t-gold">832.03ms</span>
-<span class="t-cmd">$</span> <span class="t-dim">_</span></div>
-  </div>
-  <p class="tab-note">真實輸出 · MiniLM 本地推論 · 同一份 prompt，毛孩語氣包裝純關鍵字(regx)及語義相似(semantic)雙段診斷</p>
-  </div><!-- /tab-ori -->
-
-  <!-- ── TAB: vegan ── -->
-  <div class="tab-panel" id="tab-vegan">
-  <div class="terminal-window">
-    <div class="terminal-bar">
-      <div class="terminal-dot"></div>
-      <div class="terminal-dot"></div>
-      <div class="terminal-dot"></div>
-      <span class="terminal-title">5q — vegan · MiniLM · daemon fallback</span>
-    </div>
-    <div class="terminal-body"><span class="t-cmd">$ ./run.sh --bin onnx -u vegan --file data/test_large.md</span>
-<span class="t-dim">[PackRegistry] 載入成功: zh/meow ← animal_meow_zh_v1.0.0.5qpack</span>
-<span class="t-dim">[PackRegistry] 載入成功: zh/vegan ← concepts_vegan_zh_v1.0.0.5qpack</span>
-<span class="t-good">✨ 成功掛載專屬語言包: zh/vegan</span>
-<span class="t-warn">⚠ [Daemon 模式] 連線或通訊失敗: Connection refused (os error 111)</span>
-<span class="t-good">✅ SemanticRegistry 已註冊 7 組 (lang, profile) 特化</span>
-<span class="t-gold">🔹 SemanticRegistry 特化命中 → lang=zh, profile=vegan</span>
-<span class="t-dim">   └─ 特化權重: 關鍵字 0.4, 語意 0.6</span>
-<span class="t-dim">[5Q] 偵測到 NVIDIA GPU：CudaGpu { vram_mb: 6144, device_id: 0 }</span>
-<span class="t-dim">[5Q] 選用：models/all-MiniLM-L12-v2/onnx/model.onnx (F16 precision)</span>
-<span class="t-good">✅ cuDNN dylib 預載完成 &nbsp; ✅ preload libonnxruntime_providers_shared.so</span>
-<span class="t-good">✅ 已向 ORT 註冊 CUDA 執行提供者（顯存無上限，按需分配）</span>
-<span class="t-dim">[5Q] 模型加載完成，準備進行意象推演... &nbsp; 載入 Tokenizer / 模型家族：MiniLM</span>
-
-<span class="t-box">  ╔══════════════════════════════════════╗</span>
-<span class="t-box">  ║</span>  <span class="t-head">🌱 5Q 綠色運算與純素提示詞診斷報告</span>  <span class="t-box">║</span>
-<span class="t-box">  ╚══════════════════════════════════════╝</span>
-  碳足跡評估 (Prompt 規模)：<span class="t-gold">52201 chars</span>
-
-  <span class="t-dim">── 關鍵字檢測 ──</span>
-
-  拓樸　/ Topology          <span class="t-good">██████████</span>  20/20　<span class="t-good">天然豐沛</span>
-  激發　/ Activation        <span class="t-warn">███████░░░</span>  14/20　<span class="t-warn">勉強及格</span>
-  張量　/ Tensor            <span class="t-good">██████████</span>  20/20　<span class="t-good">天然豐沛</span>
-  收斂　/ Convergence       <span class="t-good">██████████</span>  20/20　<span class="t-good">天然豐沛</span>
-  連通　/ Connectivity      <span class="t-good">██████████</span>  20/20　<span class="t-good">天然豐沛</span>
-
-  <span class="t-dim">── 節能總評 ──────────────────────────────</span>
-  total  <span class="t-good">█████████░</span>  <span class="t-good">94/100　100% 碳中和 ✓</span>
-
-  <span class="t-dim">── 綠能語意分析 (Hybrid) ──</span>
-
-  拓樸　/ Topology          <span class="t-good">████████░░</span>  17/20　<span class="t-good">天然豐沛</span>
-  激發　/ Activation        <span class="t-warn">███████░░░</span>  15/20　<span class="t-warn">勉強及格</span>
-  張量　/ Tensor            <span class="t-good">█████████░</span>  18/20　<span class="t-good">天然豐沛</span>
-  收斂　/ Convergence       <span class="t-good">█████████░</span>  18/20　<span class="t-good">天然豐沛</span>
-  連通　/ Connectivity      <span class="t-good">█████████░</span>  18/20　<span class="t-good">天然豐沛</span>
-
-  <span class="t-dim">── 綠色能源循環細節 ──</span>
-  （生態平衡：目前無須調度額外電力補位）
-  原始碳排評分: 86 → 綠能優化後評分: <span class="t-good">86</span>
-
-  <span class="t-dim">── 節能總評 ──────────────────────────────</span>
-  total  <span class="t-warn">████████░░</span>  <span class="t-warn">86/100　接近零碳排</span>
-
-  <span class="t-dim">⏱ 效能報告 (Timing)</span>
-    ├─ 關鍵字掃描: <span class="t-gold">145.95ms</span>
-    ├─ 模型載入: <span class="t-gold">606.03ms</span>
-    ├─ 語意推論: <span class="t-gold">4.02s</span>
-    └─ 總耗時: <span class="t-gold">4.17s</span>
-<span class="t-cmd">$</span> <span class="t-dim">_</span></div>
-  </div>
-  <p class="tab-note">真實輸出 · 大型文件 52201 chars · Daemon 離線自動 fallback 本地推論 · vegan 語言包特化</p>
-  </div><!-- /tab-vegan -->
-
-</section>
-
-
-<!-- ══════════════════════════════════════
-     DIALOGUE SECTION
-══════════════════════════════════════ -->
-<section class="section-dialogue fade-in" id="dialogue">
-  <div class="dialogue-inner">
-    <div class="dialogue-label">真實對話記錄 · Live Session</div>
-    <h2 class="dialogue-title">
-      這不是示範。<br>
-      這是它自然發生的樣子。
-    </h2>
-
-    <div class="dialogue-excerpt">
-      <span class="speaker">—— 對話節錄</span>
-      <p>
-        從一個關於「AI 業內鄙視鏈」的玩笑開始，對話自然走到了五行結構分析，
-        走到了「5Q 調的是人不是模型」，走到了「魔鬼不要錢，他要人墮落」，
-        再走到產品定位與行銷策略——中間沒有斷點，沒有人說「讓我示範一下」。
-      </p>
-    </div>
-
-    <p class="dialogue-desc">
-      誠實說明：這段對話的深度由三件事共同造成——
-      預先載入的 5Q 理論框架作為系統脈絡、使用者本身的提問品質、以及 AI 的底層能力。
-      這不是診斷工具的單獨效果，而是脈絡設計與提問品質同時到位時，會自然發生的事。<br><br>
-      完整記錄開放閱讀，不刪節，不美化。讀者可以自己判斷：深度在哪一刻產生，因為什麼。
-    </p>
-
-    <div class="cta-row">
-      <a href="public/Talk-to-AI.html" class="btn btn-primary">閱讀完整對話原文</a>
-    </div>
-  </div>
-</section>
-
-
-<!-- ══════════════════════════════════════
-     DONATION
-══════════════════════════════════════ -->
-<section class="section-donate fade-in" id="support">
-  <div class="section-label">煉化資助 · Support the Research</div>
-  <h2 class="section-title">若想對此研究有所支持</h2>
-  <p class="donate-desc">
-    5Q 是獨立研究者的長期實踐，暫時非商業產品。<br>
-    若這套概念框架幫助你問出了更好的問題，歡迎支持後續研究與算力支出。
-  </p>
-
-  <div class="donate-grid">
-    <div class="donate-card">
-      <div class="donate-label">數位資助</div>
-      <div class="donate-method">Solana (SOL)</div>
-      <a href="solana:ori1oUjzoeKovtiyT74KjT2Xb8vSZTZEUsCV43uz1D5?label=5Q%20Research%20Support&message=5Q%20五行煉化研究支持" class="donate-addr-link">
-        <code class="donate-addr">ori1oUjzoeKovtiyT74KjT2Xb8vSZTZEUsCV43uz1D5</code>
-      </a>
-      <p class="donate-note">點擊以 Phantom / Solflare 開啟轉帳</p>
-    </div>
-    <div class="donate-card">
-      <div class="donate-label">國際贊助</div>
-      <div class="donate-method">PayPal</div>
-      <a href="https://paypal.me/yuhsienjen" class="donate-link" target="_blank" rel="noopener">paypal.me/yuhsienjen</a>
-    </div>
-    <div class="donate-card">
-      <div class="donate-label">台灣本地</div>
-      <div class="donate-method">銀行轉帳</div>
-      <a href="mailto:yhsien@duck.com" class="donate-link">yhsien@duck.com</a>
-      <p class="donate-note">為保護研究者隱私，帳號採私下提供，感謝體諒。</p>
-    </div>
-  </div>
-
-  <p class="donate-quote">『 五德全備，生剋適度，歸元而不止。 』</p>
-</section>
-
-
-<!-- ══════════════════════════════════════
-     FOOTER
-══════════════════════════════════════ -->
-<footer class="footer">
-  <div class="footer-left">
-    <div class="project">5Q — Five-Quality Prompt Diagnostic Tool</div>
-    <div class="author">
-      <a href="about.html" style="color:var(--mist);text-decoration:none;border-bottom:1px solid rgba(138,154,170,0.3);transition:color 0.2s;">y賢（yhsien）</a>
-      &nbsp;·&nbsp; 獨立研究者
-    </div>
-  </div>
-  <div class="footer-right">
-    <span class="tagline">本文經由提示詞連續導引，AI整理生成，最後由人工修訂完稿<br><em>This document was synthesized by AI through iterative prompt steering and finalized through human revision.</em></span>
-    Copyright © 2026 JEN, YUHSIEN. 版權所有。<br>
-    Project: fiveq-prompt · 嚴禁未經授權之散佈。
-  </div>
-</footer>
-
-
-<script>
-  // ── WUXING DIAGRAM ──────────────────────────────
-  (function() {
-    const svg = document.getElementById('wuxing-svg');
-    const ns = 'http://www.w3.org/2000/svg';
-    const cx = 170, cy = 170, R = 120, nr = 22;
-
-    const nodes = [
-      { ch:'木', fill:'#3d8c35', stroke:'rgba(45,90,39,0.6)',  bg:'rgba(45,90,39,0.15)'  },
-      { ch:'火', fill:'#cc5533', stroke:'rgba(139,46,26,0.6)', bg:'rgba(139,46,26,0.15)' },
-      { ch:'土', fill:'#b8860b', stroke:'rgba(122,92,46,0.6)', bg:'rgba(122,92,46,0.15)' },
-      { ch:'金', fill:'#9eb8c8', stroke:'rgba(61,90,110,0.6)', bg:'rgba(61,90,110,0.15)' },
-      { ch:'水', fill:'#2a6090', stroke:'rgba(26,61,90,0.6)',  bg:'rgba(26,61,90,0.15)'  },
-    ];
-
-    // Perfect regular pentagon, starting at top (-π/2), going clockwise
-    const pts = nodes.map((_, i) => {
-      const a = -Math.PI/2 + i * 2*Math.PI/5;
-      return { x: cx + R*Math.cos(a), y: cy + R*Math.sin(a) };
-    });
-
-    function mkEl(tag, attrs) {
-      const el = document.createElementNS(ns, tag);
-      Object.entries(attrs).forEach(([k,v]) => el.setAttribute(k, v));
-      return el;
-    }
-
-    // Helper: edge point from node A toward node B
-    function edgePt(a, b) {
-      const dx = b.x - a.x, dy = b.y - a.y;
-      const d = Math.sqrt(dx*dx + dy*dy);
-      return { x: a.x + (dx/d)*nr, y: a.y + (dy/d)*nr };
-    }
-
-    // Outer rings
-    svg.appendChild(mkEl('circle', { cx, cy, r:155, stroke:'rgba(184,134,11,0.15)', 'stroke-width':1 }));
-    svg.appendChild(mkEl('circle', { cx, cy, r:120, stroke:'rgba(184,134,11,0.08)', 'stroke-width':1, 'stroke-dasharray':'4 6' }));
-
-    // 相生 lines (adjacent pentagon edges)
-    for (let i=0; i<5; i++) {
-      const j = (i+1)%5;
-      const a = edgePt(pts[i], pts[j]);
-      const b = edgePt(pts[j], pts[i]);
-      svg.appendChild(mkEl('line', {
-        x1:a.x, y1:a.y, x2:b.x, y2:b.y,
-        stroke:'rgba(184,134,11,0.35)', 'stroke-width':1
-      }));
-    }
-
-    // 相剋 lines (skip-one star)
-    for (let i=0; i<5; i++) {
-      const j = (i+2)%5;
-      const a = edgePt(pts[i], pts[j]);
-      const b = edgePt(pts[j], pts[i]);
-      svg.appendChild(mkEl('line', {
-        x1:a.x, y1:a.y, x2:b.x, y2:b.y,
-        stroke:'rgba(139,46,26,0.18)', 'stroke-width':0.8
-      }));
-    }
-
-    // Node circles and labels
-    nodes.forEach((n, i) => {
-      const p = pts[i];
-      svg.appendChild(mkEl('circle', { cx:p.x, cy:p.y, r:nr, fill:n.bg, stroke:n.stroke, 'stroke-width':1.5 }));
-      const t = mkEl('text', {
-        x:p.x, y:p.y+7,
-        'text-anchor':'middle',
-        fill:n.fill,
-        'font-family':'serif',
-        'font-size':18,
-        'font-weight':900
-      });
-      t.textContent = n.ch;
-      svg.appendChild(t);
-    });
-  })();
-
-  // ── TERMINAL TABS ────────────────────────────────
-  document.querySelectorAll('#demo-tabs .tab-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.tab;
-      document.querySelectorAll('#demo-tabs .tab-btn').forEach(b => b.classList.remove('active'));
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('tab-' + target).classList.add('active');
-    });
-  });
-
-  // ── FADE IN ─────────────────────────────────────
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        e.target.querySelectorAll('.fade-in').forEach((child, i) => {
-          setTimeout(() => child.classList.add('visible'), i * 120);
-        });
+    <div class="status-note" id="note" role="status" aria-live="polite"></div>
+  </main>
+
+  <script>
+    const email = "support@example.com";
+    const btn = document.getElementById("copyEmail");
+    const note = document.getElementById("note");
+
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(email);
+        note.textContent = `已複製聯絡信箱：${email}`;
+      } catch {
+        note.textContent = `請手動聯繫：${email}`;
       }
     });
-  }, { threshold: 0.1 });
-
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
-</script>
+  </script>
 </body>
 </html>
